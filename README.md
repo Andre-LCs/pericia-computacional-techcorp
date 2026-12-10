@@ -2,9 +2,7 @@
 
 # Projeto Integrador — Perícia Computacional (Caso TechCorp)
 
-Investigação forense em laboratório controlado (FLARE-VM / Windows) sobre o componente fictício **CorpSync_Service**. Curso: Análise e Desenvolvimento de Sistemas · Orientador: Geovane.
-
-> ⚠️ Antes de publicar, leia **[REVISAO.md](REVISAO.md)** (problemas encontrados e checklist).
+Investigação forense em laboratório controlado (FLARE-VM / Windows) sobre o componente fictício **CorpSync_Service**.
 
 ## Equipe
 | Função | Integrante |
@@ -12,8 +10,6 @@ Investigação forense em laboratório controlado (FLARE-VM / Windows) sobre o c
 | Gestor do Projeto | André Lucas |
 | Analista de Sistemas e Ferramentas | Ana Luiza Jesus |
 | Analista de Documentação e Relatório | Marcelo Maciel |
-| Perito de Aquisição e Preservação | _(preencher)_ |
-| Perito de Análise Forense | _(preencher)_ |
 
 ## Estrutura
 ```
@@ -31,7 +27,6 @@ missao6_complementar/       Missão 6 (Investigação Complementar)
   evidencias_geradas/            evidências regeneradas e executadas
   analise/                       hashes, strings, EXIF, eventos, PCAP e prints/
   scripts/                       geradores (.bat/.ps1) e scripts de apoio
-REVISAO.md
 ```
 
 ## Reproduzir (somente na FLARE-VM isolada, com snapshot)

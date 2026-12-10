@@ -1,6 +1,6 @@
 # Relatório Técnico — Missão 6: Investigação Forense Complementar e Simulação de Malware (Caso TechCorp)
 
-**Equipe:** Evidência Digital — UNICEPLAC · Análise e Desenvolvimento de Sistemas · Orientador: Geovane
+**Equipe:** Evidência Digital
 **Perito responsável:** André Lucas
 **Data da execução:** 10/12/2026 (horário local UTC-3) · **Cenário:** estação fictícia WKS-TECHCORP-014
 
@@ -12,7 +12,7 @@
 
 | Item | Roteiro | O que foi realmente usado |
 |---|---|---|
-| Ambiente | FLARE-VM em rede isolada | **Host Windows 11 (build 26100), PowerShell 5.1**, máquina `FLOOD-GKU9G31`, usuário local, execução como Administrador. A FLARE-VM não estava disponível no VirtualBox da equipe (só havia Ubuntu, Kali e DC01). |
+| Ambiente | FLARE-VM em rede isolada | **Host Windows 11 (build 26100), PowerShell 5.1**, usuário local, execução como Administrador. A FLARE-VM não estava disponível no VirtualBox da equipe (só havia Ubuntu, Kali e DC01). |
 | Snapshot antes da manipulação | Sim | **Não aplicável** (sem VM). Substituído por **cópia integral** da pasta `C:\LabForensic` logo após a geração (`LabForensic_copia`) e comparação de hashes antes/depois (ver 1). |
 | Autopsy / Sleuth Kit | Sim | Indisponível → exame manual com PowerShell (inventário, hashes, timeline) — substituição prevista no roteiro (seção 11). |
 | Ghidra / ILSpy / dnSpy | Sim | Indisponíveis → análise estática por extração de strings ASCII e UTF-16 e leitura dos metadados .NET (nomes de tipos/referências) com script. **Não houve descompilação.** |
