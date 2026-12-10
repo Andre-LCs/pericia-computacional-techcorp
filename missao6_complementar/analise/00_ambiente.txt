@@ -3,11 +3,11 @@
 WindowsProductName : Windows 10 Home Single Language
 WindowsVersion     : 2009
 OsBuildNumber      : 26100
-CsName             : FLOOD-GKU9G31
+CsName             : HOST-LAB
 
 
 
 PowerShell: 5.1.26100.9711
-Usuario: flood-gku9g31\usuario
+Usuario: HOST-LAB\usuario
 Data: 2026-12-10T16:40:45.4005046-03:00
 Admin: True
