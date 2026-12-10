@@ -1,0 +1,3 @@
+﻿PID,ProcessName,ParentProcess,StartTime,Path,Observacao
+4821,TechCorp_Sync_Diagnostic.exe,explorer.exe,2026-12-09 09:25:00,C:\LabForensic\Caso_TechCorp\Nova_Evidencia\Executaveis\TechCorp_Sync_Diagnostic.exe,Registro pre-existente na estacao (ver inconsistencia de timestamp)
+1188,explorer.exe,winlogon.exe,2026-12-09 09:00:00,C:\Windows\explorer.exe,Processo padrao do usuario

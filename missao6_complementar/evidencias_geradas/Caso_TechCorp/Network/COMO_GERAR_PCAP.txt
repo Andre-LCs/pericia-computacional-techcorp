@@ -1,0 +1,16 @@
+﻿PCAP DO CASO TECHCORP
+=====================
+
+Se C2_Traffic_Capture.pcapng não foi criado automaticamente:
+1. Inicie o Wireshark na FLARE-VM.
+2. Selecione a interface de laboratório/loopback apropriada.
+3. Inicie a captura.
+4. Em outro terminal, gere tráfego HTTP de laboratório para:
+   http://127.0.0.1:8080/api/v1/sync
+5. Pare a captura e salve como:
+   C:\LabForensic\Caso_TechCorp\Network\C2_Traffic_Capture.pcapng
+
+Para análise:
+- http
+- tcp.port == 8080
+- ip.addr == 127.0.0.1

@@ -1,0 +1,6 @@
+﻿"Timestamp","Source","Artifact","Event"
+"2026-08-31 08:41:12","Application","CorpSync_Service","Service started"
+"2026-08-31 08:43:27","Application","CorpSync_Service","Access attempt to Financeiro.xlsx"
+"2026-08-31 08:44:18","Application","CorpSync_Service","Remote endpoint configured"
+"2026-08-31 08:44:22","Network","PCAP","HTTP lab request"
+"2026-08-31 08:46:33","Mobile","CorpSync Mobile","Sync completed"

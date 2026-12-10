@@ -1,0 +1,9 @@
+﻿{
+  "application": "CorpSync Mobile",
+  "version": "4.2.1-lab",
+  "account": "analyst",
+  "sync_enabled": true,
+  "server": "192.168.56.20",
+  "server_port": 8080,
+  "last_sync": "2026-08-31T08:44:18"
+}

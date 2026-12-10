@@ -1,0 +1,5 @@
+﻿EXEMPLO CONTROLADO:
+1. Abra Wireshark ou pktmon.
+2. Capture somente a interface de laboratório/loopback.
+3. Gere uma requisição para 127.0.0.1:8080.
+4. Salve/exporte a captura em C2_Traffic_Capture.pcapng.

@@ -1,0 +1,9 @@
+﻿2026-08-31 08:41:12 [INFO] CorpSync_Service iniciado.
+2026-08-31 08:41:15 [INFO] Configuração carregada: C:\ProgramData\CorpSync\config.json
+2026-08-31 08:42:03 [INFO] Usuário: analyst
+2026-08-31 08:43:27 [WARN] Tentativa de acesso ao arquivo: C:\Users\analyst\Documents\Financeiro.xlsx
+2026-08-31 08:44:02 [INFO] Preparando sincronização.
+2026-08-31 08:44:18 [WARN] Endpoint remoto configurado: 192.168.56.20:8080
+2026-08-31 08:44:22 [INFO] Requisição HTTP de teste enviada.
+2026-08-31 08:45:01 [WARN] Arquivo temporário criado: C:\ProgramData\CorpSync\cache\sync.tmp
+2026-08-31 08:46:33 [INFO] Sincronização finalizada.

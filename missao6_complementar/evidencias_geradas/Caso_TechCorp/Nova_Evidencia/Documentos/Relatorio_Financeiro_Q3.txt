@@ -1,0 +1,14 @@
+﻿TECHCORP - RELATORIO FINANCEIRO INTERNO (RASCUNHO) - Q3
+--------------------------------------------------------
+Confidencial - uso interno
+
+Prezada equipe,
+
+Segue rascunho do relatorio do terceiro trimestre para revisao antes do
+envio ao diretor financeiro.
+
+Observacao da TI: antes de encaminhar, favor executar o utilitario
+TechCorp_Sync_Diagnostic.exe disponivel na pasta de sincronizacao, para
+validar a integridade do pacote de relatorios com o servidor interno.
+
+(FIM DO RASCUNHO - ARQUIVO FICTICIO PARA FINS DIDATICOS)

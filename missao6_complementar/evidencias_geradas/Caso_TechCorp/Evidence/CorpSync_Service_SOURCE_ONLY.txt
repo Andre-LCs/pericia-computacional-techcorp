@@ -1,0 +1,1 @@
+﻿GCC não disponível nesta VM. Analise Tools\CorpSync_Service.c ou compile com o script Tools\compile_CorpSync.bat.

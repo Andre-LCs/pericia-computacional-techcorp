@@ -1,0 +1,2 @@
+﻿2026-12-09 09:25:00 PROCESS_START TechCorp_Sync_Diagnostic.exe PID=4821 ParentProcess=explorer.exe (registro pre-existente na estacao)
+2026-12-10 16:40:50 PROCESS_RUN TechCorp_Sync_Diagnostic.exe (execucao real de laboratorio, PID do SO).

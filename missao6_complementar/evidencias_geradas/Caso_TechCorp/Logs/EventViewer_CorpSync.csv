@@ -1,0 +1,4 @@
+﻿"Time","Id","Level","Source","Message"
+"2026-08-31 08:41:12","1001","Information","CorpSync_Service","Service started successfully."
+"2026-08-31 08:43:27","1002","Warning","CorpSync_Service","Access attempt: C:\Users\analyst\Documents\Financeiro.xlsx"
+"2026-08-31 08:44:18","1003","Warning","CorpSync_Service","Remote endpoint configured: 192.168.56.20:8080"

@@ -1,0 +1,10 @@
+RELATORIO DE EXECUCAO - SIMULACAO
+Gerado em: 2026-12-10 16:40:50
+Indicadores registrados (TODOS SIMULADOS):
+ - http://evil.example/update
+ - http://hacker.example/beacon
+ - 192.0.2.10:8080
+ - 198.51.100.20:443
+
+ESTE E UM LABORATORIO FORENSE CONTROLADO.
+NENHUMA CONEXAO DE REDE REAL FOI REALIZADA.

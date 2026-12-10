@@ -1,0 +1,5 @@
+﻿"TimeCreated","Id","ProviderName","LevelDisplayName","Message"
+"10/12/2026 16:42:23","1003","CorpSync_Service","Aviso","Remote endpoint configured: 192.168.56.20:8080"
+"10/12/2026 16:42:23","1002","CorpSync_Service","Aviso","Access attempt: C:\Users\analyst\Documents\Financeiro.xlsx"
+"10/12/2026 16:42:23","1001","CorpSync_Service","Informações","Service started successfully."
+"10/12/2026 16:40:50","1004","CorpSync_Service","Informações","Diagnostic module executed (simulation). Ref: CHECK_SANDBOX_SIMULADO_NAO_FUNCIONAL"

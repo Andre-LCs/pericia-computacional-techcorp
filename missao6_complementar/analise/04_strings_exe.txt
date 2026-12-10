@@ -1,0 +1,106 @@
+﻿# ASCII
+L?!This program cannot be run in DOS mode.
+`.rsrc
+@.reloc
+v4.0.30319
+#Strings
+<Module>
+TechCorp_Sync_Diagnostic.exe
+Program
+TechCorpLab
+mscorlib
+System
+Object
+FAKE_URL_1
+FAKE_URL_2
+FAKE_IP_1
+FAKE_IP_2
+FAKE_USER_AGENT
+SERVICE_NAME
+ANTI_ANALYSIS_MARKER
+PrintBanner
+System.Runtime.CompilerServices
+CompilationRelaxationsAttribute
+RuntimeCompatibilityAttribute
+TechCorp_Sync_Diagnostic
+AppDomain
+get_CurrentDomain
+get_BaseDirectory
+System.IO
+Combine
+GetFullPath
+Directory
+DirectoryInfo
+CreateDirectory
+System.Diagnostics
+EventLog
+SourceExists
+CreateEventSource
+EventLogEntryType
+WriteEntry
+Exception
+get_Message
+String
+Concat
+Environment
+get_NewLine
+DateTime
+get_Now
+ToString
+WriteAllText
+Console
+WriteLine
+ReadLine
+System.Threading
+Thread
+AppendAllText
+?9?D??7?
+WrapNonExceptionThrows
+_CorExeMain
+mscoree.dll
+???<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <assemblyIdentity version="1.0.0.0" name="MyApplication.app"/>
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
+    <security>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+</assembly>
+# UTF-16
+Malware_Simulation.log
+[SIMULACAO] Diagnostic iniciado por usuario.
+[SIMULACAO] DNS query: evil.example
+DNS_Simulation.log
+DNS_QUERY evil.example -> (nao resolvido, simulacao)
+[SIMULACAO] HTTP request: http://evil.example/update
+[SIMULACAO] Connection attempt: 192.0.2.10:8080
+[SIMULACAO] Connection attempt: 198.51.100.20:443
+[SIMULACAO] User-Agent: TechCorpSync/1.0
+Process_Activity.log
+ACCESS_SIM Relatorio_Financeiro_Q3.txt (referencia simulada em tempo de execucao).
+CorpSync_Service
+Application
+http://evil.example/update
+192.0.2.10:8080
+TechCorpSync/1.0
+CHECK_SANDBOX_SIMULADO_NAO_FUNCIONAL
+VS_VERSION_INFO
+VarFileInfo
+Translation
+StringFileInfo
+000004b0
+FileDescription
+FileVersion
+0.0.0.0
+InternalName
+TechCorp_Sync_Diagnostic.exe
+LegalCopyright
+OriginalFilename
+TechCorp_Sync_Diagnostic.exe
+ProductVersion
+0.0.0.0
+Assembly Version
+0.0.0.0

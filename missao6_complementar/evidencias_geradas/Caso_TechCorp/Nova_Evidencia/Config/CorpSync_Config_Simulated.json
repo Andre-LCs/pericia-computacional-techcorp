@@ -1,0 +1,10 @@
+﻿{
+    "servico":  "CorpSync_Service",
+    "versao_modulo":  "diag-1.0-sim",
+    "endpoint_update":  "http://evil.example/update",
+    "endpoint_beacon":  "http://hacker.example/beacon",
+    "user_agent":  "TechCorpSync/1.0",
+    "intervalo_seg":  300,
+    "gerado_em":  "2026-12-09 09:16:00",
+    "observacao":  "ARQUIVO FICTICIO - LABORATORIO DIDATICO - SEM CONEXAO REAL"
+}

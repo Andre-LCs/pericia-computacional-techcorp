@@ -1,0 +1,10 @@
+﻿TECHCORP - NOTA INTERNA DE RH (FICTICIA)
+--------------------------------------------------------
+Assunto: Atualizacao do aplicativo de sincronizacao corporativa
+
+Informamos que o aplicativo de sincronizacao (CorpSync) recebera uma
+atualizacao nas proximas semanas. Caso receba solicitacoes para executar
+ferramentas de diagnostico fora do canal oficial de TI, entre em contato
+com o suporte antes de prosseguir.
+
+(ARQUIVO FICTICIO PARA FINS DIDATICOS)

@@ -1,0 +1,15 @@
+﻿[SIMULACAO] Connection attempt: 192.0.2.10:8080
+[SIMULACAO] Connection attempt: 198.51.100.20:443
+[SIMULACAO] Diagnostic iniciado por usuario.
+[SIMULACAO] DNS query: evil.example
+[SIMULACAO] HTTP request: http://evil.example/update
+[SIMULACAO] User-Agent: TechCorpSync/1.0
+192.0.2.10:8080
+ACCESS_SIM Relatorio_Financeiro_Q3.txt (referencia simulada em tempo de execucao).
+CHECK_SANDBOX_SIMULADO_NAO_FUNCIONAL
+CorpSync_Service
+DNS_QUERY evil.example -> (nao resolvido, simulacao)
+DNS_Simulation.log
+http://evil.example/update
+Malware_Simulation.log
+TechCorpSync/1.0

@@ -1,0 +1,52 @@
+﻿python: C:\Python314\python.exe
+PktMon.exe : O Monitor de Pacotes n├úo est├í em execu├º├úo.
+No C:\Pericia\run\VERIFICAR.ps1:98 caractere:12
++   $log += (& pktmon.exe stop 2>&1 | Out-String); $log += (& pktmon.ex ...
++            ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (O Monitor de Pa... em execu├º├úo.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Remover todos os filtros.
+
+Filtro adicionado.
+
+
+Par├ómetros do Agente:
+    Nome do agente:        PktMon
+    Modo de registro em log:       Circular
+    Arquivo de log:           C:\LabForensic\Caso_TechCorp\Network\PktMon.etl
+    Tamanho m├íx. de arquivo:      512 MB
+    Mem├│ria usada:        384 MB
+
+Dados Coletados:
+    Contadores de pacotes, captura de pacotes
+
+Tipo de Captura:
+    Todos os pacotes
+
+Componentes Monitorados:
+    Todos
+
+Filtros de Pacote:
+     # Nome Porta 
+     - ---- ----- 
+     1 LAB   8080 
+
+HTTP status: 200
+Body: {"case":"TECHCORP-LAB","service":"CorpSync_Service","status":"sync"}
+
+Liberando logs...
+Mesclando metadados...
+Arquivo de log: C:\LabForensic\Caso_TechCorp\Network\PktMon.etl (Nenhum evento perdido)
+
+Processando...
+
+Total de pacotes:       0
+Contagem de descarte de pacotes:   1
+Pacotes formatados:   0
+Arquivo formatado:      C:\LabForensic\Caso_TechCorp\Network\C2_Traffic_Capture.pcapng
+
+Remover todos os filtros.
+
+PCAP: C:\LabForensic\Caso_TechCorp\Network\C2_Traffic_Capture.pcapng 176 bytes SHA256 26F79D3F4E7DECD1B4DA12B56A8D9FE19C2F37851B79458D54D1CDD5FB3196FE

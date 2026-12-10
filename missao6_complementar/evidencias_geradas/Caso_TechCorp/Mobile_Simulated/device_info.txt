@@ -1,0 +1,6 @@
+﻿DEVICE_ID=TC-MOBILE-014
+PLATFORM=Android-Lab-Simulation
+ACQUISITION_TYPE=Simulated logical export
+USER=analyst
+EXPORT_TIME=2026-08-31 08:30:00
+NOTE=Dados fictícios para aula; não representam dispositivo real.

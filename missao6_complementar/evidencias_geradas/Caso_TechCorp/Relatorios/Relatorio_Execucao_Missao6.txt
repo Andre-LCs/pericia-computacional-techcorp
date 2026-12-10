@@ -1,0 +1,15 @@
+﻿RELATORIO DE EXECUCAO - GERADOR MISSAO 6 (CASO TECHCORP)
+Gerado em: 2026-12-10 16:38:33
+
+Diretorio principal: C:\LabForensic\Caso_TechCorp
+Nova evidencia:      C:\LabForensic\Caso_TechCorp\Nova_Evidencia
+Total de arquivos gerados em Nova_Evidencia: 16
+
+Executavel de demonstracao compilado: True
+Fonte de evento CorpSync_Service disponivel: (ver mensagens acima)
+
+Pasta exclusiva do professor (gabarito/fonte): C:\LabForensic\_Professor_Missao6
+  -> Mover ou ocultar esta pasta ANTES de entregar a VM aos alunos.
+
+Este e um laboratorio didatico controlado. Nenhuma conexao de rede real
+foi realizada em nenhuma etapa da geracao dos artefatos.

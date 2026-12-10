@@ -1,0 +1,7 @@
+﻿Indicador,Valor,Tipo,Origem,Observacao
+URL,http://evil.example/update,URL,String no executavel,Dominio reservado para documentacao (RFC 2606)
+URL,http://hacker.example/beacon,URL,String no executavel,Dominio reservado para documentacao (RFC 2606)
+IP,192.0.2.10:8080,IP:Porta,Log de simulacao,Bloco TEST-NET-1 (RFC 5737)
+IP,198.51.100.20:443,IP:Porta,Log de simulacao,Bloco TEST-NET-2 (RFC 5737)
+IP,203.0.113.50:80,IP:Porta,Log de simulacao,Bloco TEST-NET-3 (RFC 5737)
+User-Agent,TechCorpSync/1.0,HTTP Header,Log de simulacao,Mesmo User-Agent da Missao 5 (C2_Traffic_Capture.pcap)
