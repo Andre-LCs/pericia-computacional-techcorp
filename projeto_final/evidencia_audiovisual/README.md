@@ -1,6 +1,6 @@
 # 4.1. Evidência Audiovisual — Análise dos Acontecimentos, Fatos e Interferências
 
-- **Link da gravação:** https://www.encurtador.dev/redirecionamento/acesse.one/XW4LIh6 `[REVISAR: link encurtado não verificado — troque por YouTube/Drive/Stream definitivo e coloque o vídeo também no repositório ou em Release]`
+- **Link da gravação:** https://www.youtube.com/watch?v=ZmN-RcqQu2E
 - **Duração aproximada:** 3 minutos
 
 ## 4.1.1. Contextualização da demonstração
@@ -46,8 +46,8 @@ A correlação permite reconstruir uma sequência coerente de atividades simulad
 ## 4.1.4. Interferências e dificuldades técnicas identificadas
 
 - **Isolamento da VM** (sem internet): restringiu comunicações externas, mas dificultou a instalação de ferramentas adicionais.
-- **Wireshark indisponível** no ambiente da gravação: impediu a demonstração visual da inspeção de pacotes. `[REVISAR: a apresentação contém prints do Wireshark — explicar que foram feitos em outro momento/ambiente]`
-- **PktMon:** mensagens de erro ao consultar estado e executar comandos (estado atual indisponível; parâmetros inválidos).
+- **Wireshark:** utilizado na análise da captura `C2_Traffic_Capture.pcapng` (requisição `GET /api/v1/sync`, porta 8080, UA `CorpSync-Lab/4.2.1`), com prints em `missao6_complementar/analise/prints/`.
+- **PktMon:** não captura tráfego em loopback (captura de 0 pacotes, preservada como evidência); a captura funcional foi feita com o Wireshark/dumpcap na interface de loopback.
 - **GCC indisponível:** impediu compilar o código C; houve também dificuldades pontuais com PowerShell e geração de alguns arquivos.
 
 Essas situações permitiram distinguir limitações de ferramentas de possíveis acontecimentos relacionados ao serviço. A apresentação audiovisual foi direcionada à demonstração dos arquivos existentes, da estrutura dos diretórios e dos documentos técnicos, evitando representar procedimentos não executados.
