@@ -14,10 +14,11 @@
 |---|---|---|
 | Ambiente | FLARE-VM em rede isolada | **Host Windows 11 (build 26100), PowerShell 5.1**, usuário local, execução como Administrador. A FLARE-VM não estava disponível no VirtualBox da equipe (só havia Ubuntu, Kali e DC01). |
 | Snapshot antes da manipulação | Sim | **Não aplicável** (sem VM). Substituído por **cópia integral** da pasta `C:\LabForensic` logo após a geração (`LabForensic_copia`) e comparação de hashes antes/depois (ver 1). |
-| Autopsy / Sleuth Kit | Sim | Indisponível → exame manual com PowerShell (inventário, hashes, timeline) — substituição prevista no roteiro (seção 11). |
+| Autopsy / Sleuth Kit | Sim | **Autopsy 4.23.1** instalado depois da primeira rodada; caso `Caso_TechCorp_Missao6` criado com a pasta `Nova_Evidencia` como fonte lógica (prints em `analise/prints/13_autopsy_executavel.png`). O inventário, os hashes e a linha do tempo do relatório foram feitos antes, com PowerShell; o Autopsy serviu para conferir a estrutura e o tamanho dos arquivos. |
 | Ghidra / ILSpy / dnSpy | Sim | Indisponíveis → análise estática por extração de strings ASCII e UTF-16 e leitura dos metadados .NET (nomes de tipos/referências) com script. **Não houve descompilação.** |
-| ExifTool | Sim | Indisponível → leitura das propriedades EXIF via `System.Drawing` (PowerShell), limitada às tags principais. |
-| `strings` (Sysinternals), Process Monitor | Sim | Indisponíveis → script PowerShell/Python equivalente; **sem Process Monitor** (análise dinâmica baseada em console + logs + Event Viewer). |
+| ExifTool | Sim | **ExifTool 13.66** executado depois (`-a -u -g1`) sobre `devil_warning.jpg` e o `.exe` (`analise/12_*`). A leitura anterior via `System.Drawing` (PowerShell) foi mantida como primeira passagem. |
+| `strings` (Sysinternals) | Sim | **Strings 2.54** executado depois (`-a` e `-u`, mínimo de 6 caracteres; `analise/13_strings_sysinternals_*.txt`), confirmando a extração feita antes por script. |
+| Process Monitor | Sim | **Não usado na execução**: o programa foi baixado do site da Microsoft (assinatura digital válida), mas a execução do `.exe` já tinha sido feita; análise dinâmica baseada em console + logs + Event Viewer. |
 | Wireshark | Sim | **Wireshark 4.6 + Npcap** (disponíveis). Captura feita com `dumpcap` na interface *loopback*. |
 | Event Viewer | Sim | Usado (`eventvwr.msc`) com **modo de exibição personalizado** filtrando a fonte `CorpSync_Service`. |
 
@@ -164,7 +165,7 @@ Fato: o `EventViewer_CorpSync.csv` do pacote **nunca foi um export real** do vis
 
 ---
 
-## 7. Análise de imagens (item 14) — ExifTool não disponível; leitura via PowerShell (`analise/05_exif_imagens.csv`)
+## 7. Análise de imagens (item 14) — PowerShell e ExifTool (`analise/05_exif_imagens.csv`, `analise/12_exiftool_devil_warning.txt`)
 
 | Arquivo | 900×550 | 010E Descrição | 0131 Software | 0132 Data | 8298 Copyright |
 |---|---|---|---|---|---|
@@ -172,7 +173,7 @@ Fato: o `EventViewer_CorpSync.csv` do pacote **nunca foi um export real** do vis
 | `Diagrama_Rede.jpg` (E6-009) | sim | "Diagrama ficticio de topologia" | TECHCORP LAB GENERATOR | 2026:12:09 09:01:00 | — |
 | `Foto_Setor_TI.jpg` (E6-010) | sim | "Registro ficticio - posto WKS-TECHCORP-014" | TECHCORP LAB GENERATOR | 2026:12:09 09:02:00 | — |
 
-**Fatos:** as três imagens têm o mesmo "software" e dimensões; o arquivo `devil_warning.jpg` tem data EXIF **09:30:00 — o mesmo minuto** do registro `CREATE` do executável em `File_Activity.log`. **Limitação:** o `mtime` do arquivo (2026-12-10 16:38:31) é posterior à data EXIF (2026-12-09) — metadado de câmera/software não tem a mesma confiabilidade do sistema de arquivos; EXIF é **editável**. Ferramenta equivalente ao ExifTool (`-a -u -g1`) permitiria ver tags de fabricante e *GPS* (não verificadas aqui).
+**Fatos:** as três imagens têm o mesmo "software" e dimensões; o arquivo `devil_warning.jpg` tem data EXIF **09:30:00 — o mesmo minuto** do registro `CREATE` do executável em `File_Activity.log`. **Limitação:** o `mtime` do arquivo (2026-12-10 16:38:31) é posterior à data EXIF (2026-12-09) — metadado de câmera/software não tem a mesma confiabilidade do sistema de arquivos; EXIF é **editável**. O ExifTool 13.66 (`-a -u -g1`), executado depois sobre `devil_warning.jpg`, confirmou as mesmas tags (descrição, software, data de modificação, copyright) e **não listou nenhuma tag de GPS nem de fabricante de câmera**; o campo `Zone Identifier` listado vem da pasta de Downloads usada nesta execução (cópia obtida por download do repositório) e **não deve ser lido como indício sobre a origem da evidência original**.
 
 ---
 
@@ -319,7 +320,7 @@ Busca recursiva (`Select-String`) por `http://`, `https://`, `evil`, `hacker`, `
 
 ## 16. Conclusão executiva (item 25)
 
-Foi analisada a pasta `Nova_Evidencia` (16 arquivos, hashes SHA-256/MD5 registrados), em um host Windows 11 em substituição à FLARE-VM indisponível, com cópia integral e verificação de integridade antes e depois da execução. O executável `TechCorp_Sync_Diagnostic.exe` é um assembly .NET que contém URLs (`evil.example`, `hacker.example`), IPs de documentação e o User-Agent `TechCorpSync/1.0`, também presentes em configurações e logs. A execução dinâmica única apenas gravou linhas nos quatro logs, criou `simulation_report.txt` e registrou o evento 1004, de forma consistente com as strings da análise estática. O assembly não referencia `System.Net`, e a captura de rede em loopback não contém nenhum dos indicadores do executável; portanto a evidência sustenta apenas atividade **simulada**, sem comunicação real. Há inconsistências temporais (processo às 09:25 antes da criação do .exe às 09:30; carimbo de compilação ~31 h posterior) e um indicador não corroborado (`203.0.113.50`). Os elos executável→log→arquivo são confirmados; o elo até o PCAP depende somente do nome `CorpSync` e permanece não comprovado. Permanecem em aberto a origem do relatório, uma eventual versão anterior do binário e a relação com o serviço da Missão 5. As limitações incluem a ausência de Autopsy, Ghidra/ILSpy, ExifTool e Process Monitor, a reconstrução dos eventos 1001–1003 e a ausência do `CorpSync_Service.exe`. Seriam solicitados ao cliente: imagem do disco, Prefetch/USN/Amcache, logs de DNS/proxy/firewall, o e-mail original e o binário do serviço.
+Foi analisada a pasta `Nova_Evidencia` (16 arquivos, hashes SHA-256/MD5 registrados), em um host Windows 11 em substituição à FLARE-VM indisponível, com cópia integral e verificação de integridade antes e depois da execução. O executável `TechCorp_Sync_Diagnostic.exe` é um assembly .NET que contém URLs (`evil.example`, `hacker.example`), IPs de documentação e o User-Agent `TechCorpSync/1.0`, também presentes em configurações e logs. A execução dinâmica única apenas gravou linhas nos quatro logs, criou `simulation_report.txt` e registrou o evento 1004, de forma consistente com as strings da análise estática. O assembly não referencia `System.Net`, e a captura de rede em loopback não contém nenhum dos indicadores do executável; portanto a evidência sustenta apenas atividade **simulada**, sem comunicação real. Há inconsistências temporais (processo às 09:25 antes da criação do .exe às 09:30; carimbo de compilação ~31 h posterior) e um indicador não corroborado (`203.0.113.50`). Os elos executável→log→arquivo são confirmados; o elo até o PCAP depende somente do nome `CorpSync` e permanece não comprovado. Permanecem em aberto a origem do relatório, uma eventual versão anterior do binário e a relação com o serviço da Missão 5. As limitações incluem a ausência de descompilação (Ghidra/ILSpy), o fato de o Process Monitor não ter acompanhado a execução, o uso do Autopsy apenas para conferência, a reconstrução dos eventos 1001–1003 e a ausência do `CorpSync_Service.exe`. Seriam solicitados ao cliente: imagem do disco, Prefetch/USN/Amcache, logs de DNS/proxy/firewall, o e-mail original e o binário do serviço.
 
 ---
 
@@ -330,10 +331,10 @@ Foi analisada a pasta `Nova_Evidencia` (16 arquivos, hashes SHA-256/MD5 registra
 | Inventário e hashes | Seção 1; `analise/02_inventario_missao6.csv`; `evidencias_geradas/.../Hashes/` |
 | Cadeia de custódia | Seção 2; `evidencias_geradas/.../Cadeia_Custodia/`; `CADEIA_CUSTODIA_TEMPLATE.csv` |
 | Linha do tempo | Seção 9 |
-| Capturas de tela | `analise/prints/06_execucao_diagnostico.png`, `11_wireshark_http_pacote4.png`, `12_event_viewer_corpsync.png` |
+| Capturas de tela | `analise/prints/06_execucao_diagnostico.png`, `11_wireshark_http_pacote4.png`, `12_event_viewer_corpsync.png`, `13_autopsy_executavel.png` |
 | Análise estática/dinâmica (substituindo Ghidra/ILSpy) | Seções 4 e 8; `analise/04_*`, `06_*` |
-| Autopsy (substituído) | Seções 1, 9 e 10 (PowerShell) |
-| ExifTool (substituído) | Seção 7; `analise/05_exif_imagens.csv` |
+| Autopsy | Seções 1, 9 e 10 (PowerShell, primeira passagem); caso no Autopsy e `analise/prints/13_autopsy_executavel.png` |
+| ExifTool | Seção 7; `analise/05_exif_imagens.csv` e `analise/12_exiftool_*.txt` |
 | Event Viewer | Seção 5; print 12 |
 | Wireshark | Seção 6; print 11; `evidencias_geradas/.../Network/C2_Traffic_Capture.pcapng` |
 | URLs | Seção 10; `analise/03_busca_urls_indicadores.csv` |
@@ -344,3 +345,4 @@ Foi analisada a pasta `Nova_Evidencia` (16 arquivos, hashes SHA-256/MD5 registra
 ![Execução dinâmica](analise/prints/06_execucao_diagnostico.png)
 ![Wireshark](analise/prints/11_wireshark_http_pacote4.png)
 ![Event Viewer](analise/prints/12_event_viewer_corpsync.png)
+![Autopsy](analise/prints/13_autopsy_executavel.png)

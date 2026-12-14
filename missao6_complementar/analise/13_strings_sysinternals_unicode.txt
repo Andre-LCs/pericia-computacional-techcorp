@@ -1,0 +1,63 @@
+Malware_Simulation.log
+[SIMULACAO] Diagnostic iniciado por usuario.
+[SIMULACAO] DNS query: evil.example
+DNS_Simulation.log
+DNS_QUERY evil.example -> (nao resolvido, simulacao)
+[SIMULACAO] HTTP request: http://evil.example/update
+[SIMULACAO] Connection attempt: 192.0.2.10:8080
+[SIMULACAO] Connection attempt: 198.51.100.20:443
+[SIMULACAO] User-Agent: TechCorpSync/1.0
+Process_Activity.log
+PROCESS_RUN TechCorp_Sync_Diagnostic.exe (execucao real de laboratorio, PID do SO).
+File_Activity.log
+ACCESS_SIM Relatorio_Financeiro_Q3.txt (referencia simulada em tempo de execucao).
+CorpSync_Service
+Application
+Diagnostic module executed (simulation). Ref: CHECK_SANDBOX_SIMULADO_NAO_FUNCIONAL
+[AVISO] Nao foi possivel escrever no Event Log: 
+RELATORIO DE EXECUCAO - SIMULACAO
+Gerado em: 
+yyyy-MM-dd HH:mm:ss
+Indicadores registrados (TODOS SIMULADOS):
+ - http://evil.example/update
+ - http://hacker.example/beacon
+ - 192.0.2.10:8080
+ - 198.51.100.20:443
+ESTE E UM LABORATORIO FORENSE CONTROLADO.
+NENHUMA CONEXAO DE REDE REAL FOI REALIZADA.
+simulation_report.txt
+THIS IS A CONTROLLED FORENSIC LAB SIMULATION.
+NO REAL NETWORK CONNECTION WAS PERFORMED.
+Pressione ENTER para sair...
+========================================
+      TECHCORP SECURITY INCIDENT
+WARNING!
+SIMULATED MALWARE ACTIVITY DETECTED
+evil.example
+hacker.example
+] 100%
+FORENSIC LAB SIMULATION
+http://evil.example/update
+http://hacker.example/beacon
+192.0.2.10:8080
+198.51.100.20:443
+TechCorpSync/1.0
+CorpSync_Service
+CHECK_SANDBOX_SIMULADO_NAO_FUNCIONAL
+VS_VERSION_INFO
+VarFileInfo
+Translation
+StringFileInfo
+000004b0
+FileDescription
+FileVersion
+0.0.0.0
+InternalName
+TechCorp_Sync_Diagnostic.exe
+LegalCopyright
+OriginalFilename
+TechCorp_Sync_Diagnostic.exe
+ProductVersion
+0.0.0.0
+Assembly Version
+0.0.0.0

@@ -43,3 +43,12 @@ exiftool -a -u -g1 devil_warning.jpg
 
 ## Git / GitHub
 `git` e, opcionalmente, `gh`.
+
+## Instalação no Windows (winget)
+```powershell
+winget install --id SleuthKit.Autopsy -e
+winget install --id icsharpcode.ILSpy -e
+winget install --id OliverBetz.ExifTool -e
+winget install --id Microsoft.Sysinternals.Strings -e
+```
+O pacote `Microsoft.Sysinternals.Suite` e o `ProcessMonitor` podem ser recusados pelo winget por divergência de hash do catálogo; nesse caso, baixe pelo site oficial da Sysinternals e confira a assinatura digital (`Get-AuthenticodeSignature`).

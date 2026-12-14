@@ -1,0 +1,45 @@
+---- ExifTool ----
+ExifTool Version Number         : 13.66
+---- System ----
+File Name                       : TechCorp_Sync_Diagnostic.exe
+Directory                       : <repo>/missao6_complementar/evidencias_geradas/Caso_TechCorp/Nova_Evidencia/Executaveis
+File Size                       : 8.7 kB
+Zone Identifier                 : Exists
+File Modification Date/Time     : 2026:12:10 17:06:20-03:00
+File Access Date/Time           : 2026:12:10 18:11:26-03:00
+File Creation Date/Time         : 2026:12:10 19:53:54-03:00
+File Permissions                : -r--r--r--
+---- File ----
+File Type                       : Win32 EXE
+File Type Extension             : exe
+MIME Type                       : application/octet-stream
+---- EXE ----
+Machine Type                    : Intel 386 or later, and compatibles
+Time Stamp                      : 2026:12:10 16:38:32-03:00
+Image File Characteristics      : Executable, 32-bit
+PE Type                         : PE32
+Linker Version                  : 11.0
+Code Size                       : 6144
+Initialized Data Size           : 2048
+Uninitialized Data Size         : 0
+Entry Point                     : 0x367e
+OS Version                      : 4.0
+Image Version                   : 0.0
+Subsystem Version               : 4.0
+Subsystem                       : Windows command line
+File Version Number             : 0.0.0.0
+Product Version Number          : 0.0.0.0
+File Flags Mask                 : 0x003f
+File Flags                      : (none)
+File OS                         : Win32
+Object File Type                : Executable application
+File Subtype                    : 0
+Language Code                   : Neutral
+Character Set                   : Unicode
+File Description                : 
+File Version                    : 0.0.0.0
+Internal Name                   : TechCorp_Sync_Diagnostic.exe
+Legal Copyright                 : 
+Original File Name              : TechCorp_Sync_Diagnostic.exe
+Product Version                 : 0.0.0.0
+Assembly Version                : 0.0.0.0
