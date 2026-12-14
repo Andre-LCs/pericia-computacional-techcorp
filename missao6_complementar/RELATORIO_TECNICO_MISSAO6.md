@@ -15,10 +15,10 @@
 | Ambiente | FLARE-VM em rede isolada | **Host Windows 11 (build 26100), PowerShell 5.1**, usuário local, execução como Administrador. A FLARE-VM não estava disponível no VirtualBox da equipe (só havia Ubuntu, Kali e DC01). |
 | Snapshot antes da manipulação | Sim | **Não aplicável** (sem VM). Substituído por **cópia integral** da pasta `C:\LabForensic` logo após a geração (`LabForensic_copia`) e comparação de hashes antes/depois (ver 1). |
 | Autopsy / Sleuth Kit | Sim | **Autopsy 4.23.1** instalado depois da primeira rodada; caso `Caso_TechCorp_Missao6` criado com a pasta `Nova_Evidencia` como fonte lógica (prints em `analise/prints/13_autopsy_executavel.png`). O inventário, os hashes e a linha do tempo do relatório foram feitos antes, com PowerShell; o Autopsy serviu para conferir a estrutura e o tamanho dos arquivos. |
-| Ghidra / ILSpy / dnSpy | Sim | Indisponíveis → análise estática por extração de strings ASCII e UTF-16 e leitura dos metadados .NET (nomes de tipos/referências) com script. **Não houve descompilação.** |
+| Ghidra / ILSpy / dnSpy | Sim | **ILSpy 11.2** usado depois da primeira rodada, sobre uma **cópia** do `.exe` (SHA-256 idêntico ao original): descompilação completa do `Program` (prints `analise/prints/14_ilspy_*.png`). A primeira passagem foi por strings e metadados via script. Ghidra e dnSpy não foram usados. |
 | ExifTool | Sim | **ExifTool 13.66** executado depois (`-a -u -g1`) sobre `devil_warning.jpg` e o `.exe` (`analise/12_*`). A leitura anterior via `System.Drawing` (PowerShell) foi mantida como primeira passagem. |
 | `strings` (Sysinternals) | Sim | **Strings 2.54** executado depois (`-a` e `-u`, mínimo de 6 caracteres; `analise/13_strings_sysinternals_*.txt`), confirmando a extração feita antes por script. |
-| Process Monitor | Sim | **Não usado na execução**: o programa foi baixado do site da Microsoft (assinatura digital válida), mas a execução do `.exe` já tinha sido feita; análise dinâmica baseada em console + logs + Event Viewer. |
+| Process Monitor | Sim | **Process Monitor 4.13** (baixado do site da Microsoft, assinatura digital válida) acompanhou uma **segunda execução**, feita numa cópia do `.exe` em pasta separada, sem tocar na evidência original (`analise/14_procmon_techcorp.csv`). |
 | Wireshark | Sim | **Wireshark 4.6 + Npcap** (disponíveis). Captura feita com `dumpcap` na interface *loopback*. |
 | Event Viewer | Sim | Usado (`eventvwr.msc`) com **modo de exibição personalizado** filtrando a fonte `CorpSync_Service`. |
 
@@ -105,7 +105,9 @@ Hashes calculados com `Get-FileHash` (SHA-256 e MD5) **antes** de qualquer execu
 
 ## 4. Atividade B e item 12 — Análise estática do executável (E6-007)
 
-**Ferramenta:** script PowerShell/Python (extração de strings ASCII + UTF-16, leitura do cabeçalho PE e dos metadados .NET). *Ghidra/ILSpy/dnSpy não estavam disponíveis; não houve descompilação* (substituição declarada). Artefatos: `analise/04_strings_exe.txt`, `04_strings_exe_indicadores.txt`, `04_pe_info.txt`.
+**Ferramenta:** script PowerShell/Python (extração de strings ASCII + UTF-16, leitura do cabeçalho PE e dos metadados .NET). A descompilação com ILSpy foi feita depois (ver abaixo). Artefatos: `analise/04_strings_exe.txt`, `04_strings_exe_indicadores.txt`, `04_pe_info.txt`.
+
+**Descompilação (ILSpy 11.2, fato):** `Program` é a única classe (`TechCorpLab.Program`, ponto de entrada `Main`, .NET Framework 4.0, AnyCPU). Referências do assembly: apenas `mscorlib` e `System`; os `using` são `System`, `System.Diagnostics`, `System.IO` e `System.Threading` — **nenhum `System.Net`**. As URLs, os IPs e o User-Agent são **constantes** (`FAKE_URL_1`, `FAKE_URL_2`, `FAKE_IP_1`, `FAKE_IP_2`, `FAKE_USER_AGENT`) que o `Main` apenas **escreve como texto** nos logs (`[SIMULACAO] HTTP request: …`, `Connection attempt: …`). O `Main` cria `..\Logs` em relação à pasta do executável, grava nos quatro logs, tenta criar a fonte `CorpSync_Service` e gravar um evento, escreve `simulation_report.txt` e exibe a mensagem "no real network connection was performed". Prints: `analise/prints/14_ilspy_program_constantes.png` e `14_ilspy_program_main.png`. **Limite:** a referência a `System.dll` existe (esse assembly contém tipos de rede), mas nenhum deles é usado no código.
 
 **Cabeçalho:** assembly **.NET/CIL** (`BSJB` + `mscorlib`), 8 704 bytes; PE `TimeDateStamp` = **2026-12-10T19:38:32Z** (= 16:38:32 local, o instante da geração); versão 0.0.0.0.
 
@@ -119,7 +121,7 @@ Hashes calculados com `Get-FileHash` (SHA-256 e MD5) **antes** de qualquer execu
 | `198.51.100.20:443` | executável; log; `Network_Indicators.csv` | IP TEST-NET-2 | Idem | **Média** |
 | `203.0.113.50:80` | **somente** `Network_Indicators.csv` | IP TEST-NET-3 **sem** correspondência no executável nem nos logs | Qualquer segunda fonte | **Baixa** (não corroborado) |
 | `TechCorpSync/1.0` | executável; configs; `Malware_Simulation.log`; `malware_strings.txt` (truncada) | User-Agent simulado | PCAP com cabeçalho HTTP real | **Média** |
-| `CHECK_SANDBOX_SIMULADO_NAO_FUNCIONAL` / `ANTI_ANALYSIS_MARKER` | executável; mensagem do evento 1004 | **Marcador** de evasão de sandbox — o próprio nome diz que **não é funcional** | Análise do código (ILSpy/Ghidra) | **Média** |
+| `CHECK_SANDBOX_SIMULADO_NAO_FUNCIONAL` / `ANTI_ANALYSIS_MARKER` | executável; mensagem do evento 1004 | **Marcador** de evasão de sandbox — o próprio nome diz que **não é funcional** | Análise do código (ILSpy, feita): constante nomeada `ANTI_ANALYSIS_MARKER`, usada apenas como texto na mensagem do evento | **Alta** |
 | `CorpSync_Service`, `DNS_Simulation.log`, `Malware_Simulation.log`, `Process_Activity.log`, `File_Activity.log`, `simulation_report.txt` | executável | Nomes de arquivos e fonte de eventos que o programa **escreve** | Logs gerados na execução (confirmado, seção 8) | **Alta** |
 
 **Comparação com `CorpSync_Service` (Missão 5):** só existe o fonte `.c` — URL `http://192.168.56.20:8080/api/v1/sync`, UA `CorpSync-Lab/4.2.1`, serviço `CorpSync_Service`. **Não há IOC em comum** com o executável da Missão 6 (domínios, IPs e UA diferentes); o único vínculo é o **nome do serviço/fonte de eventos** `CorpSync_Service`.
@@ -179,6 +181,8 @@ Fato: o `EventViewer_CorpSync.csv` do pacote **nunca foi um export real** do vis
 
 ## 8. Análise estática × dinâmica (item 13)
 
+**Segunda execução com Process Monitor (fato, `analise/14_procmon_techcorp.csv`):** executada numa cópia (`TechCorp_Sync_Diagnostic.exe`, SHA-256 `23fa9bc5…c1fd`, igual ao original) em pasta separada, como Administrador, com o Procmon gravando em segundo plano. O processo (PID 20116) gerou **1 458 eventos em cerca de 1 segundo**, dos quais 0 de rede (TCP/UDP) e 0 gravações de registro; carregou apenas o runtime .NET e DLLs do sistema. As gravações em arquivo foram nos quatro logs e em `simulation_report.txt`, mais a saída do console redirecionada. O arquivo é filtrado pelo nome do processo; o restante da captura (cerca de 365 mil eventos de outros programas) foi descartado e não faz parte da evidência. **Limite:** é uma execução adicional, feita fora da evidência original; ela **não substitui** a execução de 16:40:49 descrita abaixo, e o evento do Event Viewer gerado por esta nova execução não foi examinado.
+
 **Dinâmica (execução única em 10/12/2026 16:40:49; print `analise/prints/06_execucao_diagnostico.png`):** o console exibiu o banner "TECHCORP SECURITY INCIDENT — SIMULATED MALWARE ACTIVITY DETECTED", citou `evil.example` e `hacker.example`, declarou "NO REAL NETWORK CONNECTION WAS PERFORMED" e aguardou ENTER.
 
 | Previsto na análise estática | Observado na execução | Consistência |
@@ -189,7 +193,7 @@ Fato: o `EventViewer_CorpSync.csv` do pacote **nunca foi um export real** do vis
 | `PROCESS_RUN …` | Linha nova em `Process_Activity.log` | ✔ |
 | `simulation_report.txt` e fonte `CorpSync_Service` | Arquivo criado; **evento 1004** | ✔ |
 | Indicadores do relatório incluem `hacker.example/beacon` | Presente no relatório; **não há** linha de DNS/conexão para `hacker.example` na execução | ⚠ somente listado |
-| Nenhuma capacidade de rede (sem `System.Net`) | Nenhuma conexão capturada (ver 10) | ✔ |
+| Nenhuma capacidade de rede (sem `System.Net`; confirmado na descompilação) | Nenhuma conexão capturada (ver 10); **Process Monitor: 0 eventos TCP/UDP** do processo e nenhuma DLL de rede carregada (`ws2_32`, `winhttp`, `dnsapi`) | ✔ |
 
 **Conclusão:** comportamento dinâmico **consistente** com a estática: o programa apenas **grava texto** (logs/relatório/evento). Novos arquivos criados: `simulation_report.txt`; arquivos alterados: 4 logs.
 
@@ -305,7 +309,7 @@ Busca recursiva (`Select-String`) por `http://`, `https://`, `evil`, `hacker`, `
 | ID | Achado | Evidência | Fato / Inferência / Hipótese | Confiança | Impacto | Recomendação |
 |---|---|---|---|---|---|---|
 | A1 | .exe contém URLs, IPs e UA de "C2" simulado | E6-007, `04_strings_*` | **Fato** | Alta | Médio | Bloquear/monitorar domínios em ambiente real |
-| A2 | .exe **não tem capacidade de rede** (sem `System.Net`) | Metadados .NET | **Fato** | Alta | Alto (reduz risco) | Confirmar com ILSpy/Ghidra |
+| A2 | .exe **não tem capacidade de rede** (sem `System.Net`) | Metadados .NET; descompilação ILSpy; Process Monitor (0 eventos TCP/UDP) | **Fato** | Alta | Alto (reduz risco) | Confirmado com ILSpy e Procmon |
 | A3 | Execução só gera texto/logs/evento 1004 | `09_…`, `10_…`, print 06 | **Fato** | Alta | Médio | Manter como exercício controlado |
 | A4 | Estático e dinâmico consistentes | Seção 8 | **Fato** | Alta | Médio | — |
 | A5 | Nenhuma comunicação de rede observada ligada ao .exe | PCAP, `simulation_report` | **Fato** (limitado) / **Inferência** de ausência | Média | Alto | Repetir captura **durante** a execução, em interface real |
@@ -320,7 +324,7 @@ Busca recursiva (`Select-String`) por `http://`, `https://`, `evil`, `hacker`, `
 
 ## 16. Conclusão executiva (item 25)
 
-Foi analisada a pasta `Nova_Evidencia` (16 arquivos, hashes SHA-256/MD5 registrados), em um host Windows 11 em substituição à FLARE-VM indisponível, com cópia integral e verificação de integridade antes e depois da execução. O executável `TechCorp_Sync_Diagnostic.exe` é um assembly .NET que contém URLs (`evil.example`, `hacker.example`), IPs de documentação e o User-Agent `TechCorpSync/1.0`, também presentes em configurações e logs. A execução dinâmica única apenas gravou linhas nos quatro logs, criou `simulation_report.txt` e registrou o evento 1004, de forma consistente com as strings da análise estática. O assembly não referencia `System.Net`, e a captura de rede em loopback não contém nenhum dos indicadores do executável; portanto a evidência sustenta apenas atividade **simulada**, sem comunicação real. Há inconsistências temporais (processo às 09:25 antes da criação do .exe às 09:30; carimbo de compilação ~31 h posterior) e um indicador não corroborado (`203.0.113.50`). Os elos executável→log→arquivo são confirmados; o elo até o PCAP depende somente do nome `CorpSync` e permanece não comprovado. Permanecem em aberto a origem do relatório, uma eventual versão anterior do binário e a relação com o serviço da Missão 5. As limitações incluem a ausência de descompilação (Ghidra/ILSpy), o fato de o Process Monitor não ter acompanhado a execução, o uso do Autopsy apenas para conferência, a reconstrução dos eventos 1001–1003 e a ausência do `CorpSync_Service.exe`. Seriam solicitados ao cliente: imagem do disco, Prefetch/USN/Amcache, logs de DNS/proxy/firewall, o e-mail original e o binário do serviço.
+Foi analisada a pasta `Nova_Evidencia` (16 arquivos, hashes SHA-256/MD5 registrados), em um host Windows 11 em substituição à FLARE-VM indisponível, com cópia integral e verificação de integridade antes e depois da execução. O executável `TechCorp_Sync_Diagnostic.exe` é um assembly .NET que contém URLs (`evil.example`, `hacker.example`), IPs de documentação e o User-Agent `TechCorpSync/1.0`, também presentes em configurações e logs. A execução dinâmica única apenas gravou linhas nos quatro logs, criou `simulation_report.txt` e registrou o evento 1004, de forma consistente com as strings da análise estática. O assembly não referencia `System.Net`, e a captura de rede em loopback não contém nenhum dos indicadores do executável; portanto a evidência sustenta apenas atividade **simulada**, sem comunicação real. Há inconsistências temporais (processo às 09:25 antes da criação do .exe às 09:30; carimbo de compilação ~31 h posterior) e um indicador não corroborado (`203.0.113.50`). Os elos executável→log→arquivo são confirmados; o elo até o PCAP depende somente do nome `CorpSync` e permanece não comprovado. Permanecem em aberto a origem do relatório, uma eventual versão anterior do binário e a relação com o serviço da Missão 5. As limitações incluem o fato de o Process Monitor ter acompanhado apenas uma segunda execução, numa cópia, e não a primeira, o uso do Autopsy apenas para conferência, a ausência de Ghidra, a reconstrução dos eventos 1001–1003 e a ausência do `CorpSync_Service.exe`. Seriam solicitados ao cliente: imagem do disco, Prefetch/USN/Amcache, logs de DNS/proxy/firewall, o e-mail original e o binário do serviço.
 
 ---
 
@@ -332,7 +336,7 @@ Foi analisada a pasta `Nova_Evidencia` (16 arquivos, hashes SHA-256/MD5 registra
 | Cadeia de custódia | Seção 2; `evidencias_geradas/.../Cadeia_Custodia/`; `CADEIA_CUSTODIA_TEMPLATE.csv` |
 | Linha do tempo | Seção 9 |
 | Capturas de tela | `analise/prints/06_execucao_diagnostico.png`, `11_wireshark_http_pacote4.png`, `12_event_viewer_corpsync.png`, `13_autopsy_executavel.png` |
-| Análise estática/dinâmica (substituindo Ghidra/ILSpy) | Seções 4 e 8; `analise/04_*`, `06_*` |
+| Análise estática/dinâmica (ILSpy e Process Monitor) | Seções 4 e 8; `analise/04_*`, `06_*`, `14_procmon_techcorp.csv`; prints `14_ilspy_*` |
 | Autopsy | Seções 1, 9 e 10 (PowerShell, primeira passagem); caso no Autopsy e `analise/prints/13_autopsy_executavel.png` |
 | ExifTool | Seção 7; `analise/05_exif_imagens.csv` e `analise/12_exiftool_*.txt` |
 | Event Viewer | Seção 5; print 12 |
@@ -346,3 +350,5 @@ Foi analisada a pasta `Nova_Evidencia` (16 arquivos, hashes SHA-256/MD5 registra
 ![Wireshark](analise/prints/11_wireshark_http_pacote4.png)
 ![Event Viewer](analise/prints/12_event_viewer_corpsync.png)
 ![Autopsy](analise/prints/13_autopsy_executavel.png)
+![ILSpy — constantes](analise/prints/14_ilspy_program_constantes.png)
+![ILSpy — Main](analise/prints/14_ilspy_program_main.png)

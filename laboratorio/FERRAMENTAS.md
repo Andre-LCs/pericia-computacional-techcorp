@@ -52,3 +52,7 @@ winget install --id OliverBetz.ExifTool -e
 winget install --id Microsoft.Sysinternals.Strings -e
 ```
 O pacote `Microsoft.Sysinternals.Suite` e o `ProcessMonitor` podem ser recusados pelo winget por divergência de hash do catálogo; nesse caso, baixe pelo site oficial da Sysinternals e confira a assinatura digital (`Get-AuthenticodeSignature`).
+
+### Observações de uso
+- **ILSpy (winget):** o atalho em `WinGet\Links\ILSpy.exe` é um link simbólico e falha com "ILSpy.dll does not exist". Abra o executável pelo caminho real, em `%LOCALAPPDATA%\Microsoft\WinGet\Packages\icsharpcode.ILSpy_*\ILSpy.exe`, e carregue o `.exe` por `File > Open`.
+- **Process Monitor:** pede Administrador. Para não alterar a evidência original, execute o programa em uma **cópia** (o `TechCorp_Sync_Diagnostic.exe` grava em `..\Logs` em relação à sua própria pasta) e filtre a captura por `Process Name`.
