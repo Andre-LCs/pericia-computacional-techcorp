@@ -15,7 +15,7 @@
 | Event Viewer (`eventvwr.msc`) | Eventos da fonte `CorpSync_Service` (Application) |
 | Wireshark | Analisar `C2_Traffic_Capture.pcap(ng)`; filtros `http`, `tcp.port == 8080`, `ip.addr == 127.0.0.1` |
 | `pktmon` (nativo) | Captura alternativa no Windows (`pktmon etl2pcap`) |
-| Ghidra | Análise estática do executável / código |
+| Ghidra | Análise estática do executável / código (usado na Missão 6: Ghidra 12.2 + JDK 25, estrutura do PE e imports; para código .NET, usar o ILSpy) |
 | ILSpy ou dnSpy | Análise do `.exe` .NET (Missão 6) |
 | Sysinternals `strings` | Extração de strings de binários |
 | Process Monitor / Process Explorer | Análise dinâmica |
